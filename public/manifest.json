@@ -1,0 +1,23 @@
+{
+  "name": "Yashraj Enterprises — Acrylic & LED Sign Board Manufacturer",
+  "short_name": "Yashraj Signs",
+  "description": "Custom LED signboards, 3D acrylic sign boards, UV printing, flex & vinyl printing, inshop branding, and corporate gift articles.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A1638",
+  "icons": [
+    {
+      "src": "/yashraj-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

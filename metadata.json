@@ -1,0 +1,8 @@
+{
+  "name": "Yashraj Enterprises",
+  "description": "Custom acrylic sign boards, glowing LED signboards, UV printing, flex & vinyl banners, inshop branding, and corporate gift articles by Yashraj Enterprises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

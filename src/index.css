@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette derived directly from YashRaj Enterprises Vibrant Logo */
+  --color-navy: #0A1638;
+  --color-navy-light: #132861;
+  --color-navy-dark: #060E26;
+  --color-brand-cyan: #00AEEF;
+  --color-brand-blue: #0070C9;
+  --color-brand-magenta: #C8007B;
+  --color-brand-orange: #FF7A00;
+  --color-brand-orange-hover: #E66800;
+  --color-brand-green: #4CAE00;
+  --color-brand-gold: #FFB800;
+  --color-surface: #F3F7FC;
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #0A1638;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00AEEF;
+    outline-offset: 2px;
+  }
+}
+
+/* Signature 5-color print spectrum bar matching the base of the YashRaj logo */
+.brand-spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    #00AEEF 0%,
+    #00AEEF 20%,
+    #9E00A8 20%,
+    #9E00A8 40%,
+    #FF6B00 40%,
+    #FF6B00 60%,
+    #5EC700 60%,
+    #5EC700 80%,
+    #FFB800 80%,
+    #FFB800 100%
+  );
+}
+
+/* Subtle luminous LED glow harmonizing logo cyan & warm orange */
+.led-text-glow {
+  background: linear-gradient(95deg, #38C8FF 0%, #FFB800 55%, #FF7A00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(0, 174, 239, 0.35));
+}
+
+.led-box-glow {
+  box-shadow:
+    0 20px 50px -20px rgba(6, 14, 38, 0.55),
+    0 0 32px -4px rgba(0, 174, 239, 0.30),
+    0 0 22px -6px rgba(255, 122, 0, 0.25);
+}
+
+.card-hover-glow {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover-glow:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 40px -20px rgba(10, 22, 56, 0.16),
+    0 0 0 1px rgba(0, 174, 239, 0.32);
+}
+
+/* Infinite client logo marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Soft WhatsApp pulse ring */
+@keyframes whatsappRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-ring {
+  animation: whatsappRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Respect prefers-reduced-motion across all animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-whatsapp-ring {
+    animation: none;
+  }
+  .card-hover-glow:hover {
+    transform: none;
+  }
+}
